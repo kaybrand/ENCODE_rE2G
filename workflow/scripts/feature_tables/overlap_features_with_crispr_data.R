@@ -50,7 +50,7 @@ merge_feature_to_crispr <- function(crispr, features, feature_score_cols, agg_fu
 
   # fill in missing value for features in missing pairs
   for (i in feature_score_cols) {
-    missing[[i]] <- fill_value
+    missing[[i]] <- rep(fill_value, nrow(missing))  # works for 0 missing pairs
   }
 
   # only return crispr pairs that overlap features

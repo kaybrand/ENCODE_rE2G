@@ -61,6 +61,7 @@ def performance_summary(
         paired=True,
         confidence_level=0.95,
         method="BCa",
+        batch=1000,
     )
     thresh = threshold_70_pct_recall(
         Y_true_all, Y_pred_all
@@ -75,6 +76,7 @@ def performance_summary(
             paired=True,
             confidence_level=0.95,
             method="BCa",
+            batch=1000,
         )
     prec_mean = 0 if thresh is None else np.mean(res_prec.bootstrap_distribution)
     prec_low = 0 if thresh is None else res_prec.confidence_interval[0]
